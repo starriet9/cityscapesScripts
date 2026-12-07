@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# Modified by Jun-Young Cha (2021) for dental panoramic radiographs.
+# Based on cityscapesScripts (https://github.com/mcordts/cityscapesScripts) at commit aeb7b825; see license.txt.
 #
 # Reads labels as polygons in JSON format and converts them to instance images,
 # where each pixel has an ID that represents the ground truth class and the
@@ -44,6 +46,7 @@ from PIL import ImageDraw
 from cityscapesscripts.helpers.annotation import Annotation
 from cityscapesscripts.helpers.labels     import labels, name2label
 
+
 # Print the information
 def printHelp():
     print('{} [OPTIONS] inputJson outputImg'.format(os.path.basename(sys.argv[0])))
@@ -87,7 +90,9 @@ def createInstanceImage(annotation, encoding):
 
     # the background
     if encoding == "ids":
-        backgroundId = name2label['unlabeled'].id
+
+        backgroundId = name2label['unlabeled_Label'].id
+
     elif encoding == "trainIds":
         backgroundId = name2label['unlabeled'].trainId
     else:

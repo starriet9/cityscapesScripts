@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# Modified by Jun-Young Cha (2021) for dental panoramic radiographs.
+# Based on cityscapesScripts (https://github.com/mcordts/cityscapesScripts) at commit aeb7b825; see license.txt.
 #
 # The evaluation script for instance-level semantic labeling.
 # We use this script to evaluate your approach on the test set.
@@ -123,6 +125,7 @@ else:
 # Parameters that should be modified by user
 args.exportFile         = os.path.join( args.cityscapesPath , "evaluationResults" , "resultInstanceLevelSemanticLabeling.json" )
 args.groundTruthSearch  = os.path.join( args.cityscapesPath , "gtFine" , "val" , "*", "*_gtFine_instanceIds.png" )
+
 
 # overlaps for evaluation
 args.overlaps           = np.arange(0.5,1.,0.05)
@@ -290,6 +293,7 @@ def assignGt2Preds(gtInstancesOrig, gtImage, predInfo, args):
 
         # maybe we are not interested in that label
         if not labelName in args.instLabels:
+            raise ValueError(f'j) something is wrong! {labelName} is stuff, but in Det2 only instance predictions should become predImageFile')
             continue
 
         # Read the mask

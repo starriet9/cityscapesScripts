@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# Modified by Jun-Young Cha (2021) for dental panoramic radiographs.
+# Based on cityscapesScripts (https://github.com/mcordts/cityscapesScripts) at commit aeb7b825; see license.txt.
 #
 # Enable cython support for slightly faster eval scripts:
 # python -m pip install cython numpy
@@ -24,7 +26,7 @@ if 'CYTHONIZE_EVAL' in os.environ:
                            "evaluation", "addToConfusionMatrix.pyx")
     ext_modules = cythonize(pyxFile)
 
-with open("README.md") as f:
+with open("README.md", encoding='utf-8') as f:
     readme = f.read()
 
 with open(os.path.join('cityscapesscripts', 'VERSION')) as f:

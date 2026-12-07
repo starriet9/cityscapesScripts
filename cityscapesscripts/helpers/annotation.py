@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# Modified by Jun-Young Cha (2021) for dental panoramic radiographs.
+# Based on cityscapesScripts (https://github.com/mcordts/cityscapesScripts) at commit aeb7b825; see license.txt.
 #
 # Classes to store, read, and write annotations
 #
@@ -373,6 +375,15 @@ class Annotation:
 
     def fromJsonText(self, jsonText):
         jsonDict = json.loads(jsonText)
+
+        Z_ORDER_J = ['mandible', 'maxilla', 'sinus', 't_normal', 't_tx', 'impl', 'canal']
+        z_ordered_objList = []
+        for i in Z_ORDER_J:
+            for obj in jsonDict['objects']:
+                if i == obj['label']:
+                    z_ordered_objList.append(obj)
+        jsonDict['objects'][:] = z_ordered_objList
+
         self.imgWidth = int(jsonDict['imgWidth'])
         self.imgHeight = int(jsonDict['imgHeight'])
         self.objects = []

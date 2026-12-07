@@ -1,3 +1,5 @@
+> **About this fork.** It adapts cityscapesScripts to panoptic segmentation of dental panoramic radiographs (J. Clin. Med. 2021, https://doi.org/10.3390/jcm10122577). The label table is replaced by dental classes, so this fork does not evaluate the Cityscapes dataset itself. The changed files are listed in [`MODIFIED_FILES.md`](MODIFIED_FILES.md); the code is explained in [automated-dental-radiograph-analysis](https://github.com/starriet9/automated-dental-radiograph-analysis/blob/main/paper2/README.md). The original README follows.
+
 # The Cityscapes Dataset
 
 This repository contains scripts for inspection, preparation, and evaluation of the Cityscapes dataset. This large-scale dataset contains a diverse set of stereo video sequences recorded in street scenes from 50 different cities, with high quality pixel-level annotations of 5 000 frames in addition to a larger set of 20 000 weakly annotated frames.

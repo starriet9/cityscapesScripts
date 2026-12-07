@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# Modified by Jun-Young Cha (2021) for dental panoramic radiographs.
+# Based on cityscapesScripts (https://github.com/mcordts/cityscapesScripts) at commit aeb7b825; see license.txt.
 #
 # Reads labels as polygons in JSON format and converts them to label images,
 # where each pixel has an ID that represents the ground truth label.
@@ -55,9 +57,11 @@ def createLabelImage(annotation, encoding, outline=None):
     if encoding == "ids":
         background = name2label['unlabeled'].id
     elif encoding == "trainIds":
-        background = name2label['unlabeled'].trainId
+        background = name2label['unlabeled_Label'].trainId
+
     elif encoding == "color":
-        background = name2label['unlabeled'].color
+        background = name2label['unlabeled_Label'].color
+
     else:
         print("Unknown encoding '{}'".format(encoding))
         return None
